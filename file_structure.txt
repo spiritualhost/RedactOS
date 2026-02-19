@@ -1,0 +1,21 @@
+redactos/
+├── .github/
+│   └── workflows/
+│       └── build.yml          # CI/CD pipeline
+├── build/
+│   ├── live-build-config/     # lb config tree
+│   │   ├── auto/
+│   │   │   ├── config         # live-build settings
+│   │   │   └── build
+│   │   ├── config/
+│   │   │   ├── package-lists/
+│   │   │   │   └── redactos.list.chroot
+│   │   │   ├── includes.chroot/  # files to inject into rootfs
+│   │   │   │   └── etc/
+│   │   │   │       └── skel/  # default user home config
+│   │   │   └── hooks/
+│   │   │       └── live/      # scripts run during build
+├── tools/
+│   └── redact-tool/           # your custom drawing app
+├── branding/                  # wallpaper, icons, etc.
+└── README.md
