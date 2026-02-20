@@ -7,3 +7,7 @@ smbclient
 cifs-utils
 dolphin
 feh
+qt6-image-formats-plugins
+qt5-image-formats-plugins
+plymouth
+plymouth-themes

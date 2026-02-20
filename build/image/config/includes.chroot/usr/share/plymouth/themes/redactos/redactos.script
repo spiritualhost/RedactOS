@@ -1,0 +1,20 @@
+wallpaper_image = Image("logo.png");
+screen_width = Window.GetWidth();
+screen_height = Window.GetHeight();
+
+background_color = Window.GetRootPixelBuffer();
+background_color.FillWithColor(0.75, 0.75, 0.75, 1.0);
+
+logo_sprite = Sprite(wallpaper_image); 
+logo_sprite.SetX(screen_width / 2 - wallpaper_image.GetWidth() / 2);
+logo_sprite.SetY(screen_height / 2 - wallpaper_image.GetHeight() / 2 - 50);
+
+title_font = Font.LookUp("Sans 24");
+title_text = Sprite(Image.Text("RedactOS, 0, 0, 0, 1, title_font));
+title_text.SetX(screen_width / 2 - title_text.GetImage().GetWidth() / 2);
+title_text.SetY(screen_height / 2 + wallpaper_image.GetHeight() / 2);
+
+version_font = Font.Lookup("Sans 14");
+version_text = Sprite(Image.Text("Version 0.1: Bonsai", 0, 0, 0, 1, version_font));
+version_text.SetX(screen_width / 2 - version_text.GetImage().GetWidth() / 2);
+version_text.SetY(screen_height / 2 + wallpaper_image.GetHeight() / 2 + 40);
