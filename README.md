@@ -6,6 +6,8 @@ Simple application to launch a stateless VM image for redacting credit card imag
 
 An in-depth paragraph about your project and overview of use.
 
+For the autostart script located at build/image/config/includes.chroot/etc/skel/.config/openbox/autostart, the actual hostname being used has been replaced with asterisks for security reasons. Change those share names to your Samba shares to get dolphin to open them at startup. 
+
 ## Getting Started
 
 ### Dependencies

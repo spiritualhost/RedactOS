@@ -1,0 +1,9 @@
+#Change the background from a black void
+feh --bg-scale /usr/share/backgrounds/v1_background.jpg &
+
+#Mount SMB shares
+sleep 2
+dolphin smb://*******/share_a &
+dolphin smb://********/share_b &
+kolourpaint &
+
