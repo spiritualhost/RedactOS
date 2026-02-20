@@ -1,9 +1,15 @@
+#Start a d-bus session and export the environment variables needed to the current shell
+eval $(dbus-launch --sh-syntax) &
+
 #Change the background from a black void
 feh --bg-scale /usr/share/backgrounds/v1_background.jpg &
 
+#Set up network share image previews in Dolphin 
+kwriteconfig5 --file ~/.config/dolphinrc --group PreviewSettings --key MaximumRemoteSize 1073741824
+
 #Mount SMB shares
 sleep 2
-dolphin smb://*******/share_a &
-dolphin smb://********/share_b &
+dolphin smb://*********/share_a &
+dolphin smb://*********/share_b &
 kolourpaint &
 
