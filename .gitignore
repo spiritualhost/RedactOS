@@ -2,3 +2,8 @@ development/
 target/
 
 # For the image directory (if anything)
+build/image/.build
+build/image/auto
+build/image/cache
+build/image/local
+autostart

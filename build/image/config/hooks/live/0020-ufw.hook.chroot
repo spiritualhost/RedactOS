@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# This will probably need fine-tuning to ensure that necessary services aren't blocked in the final version
+ufw default deny incoming
+ufw default deny outgoing
+
+# ufw allow out to SHARE_ONE_IP
+# ufw allow out to SHARE_TWO_IP
+
+# For the SMB shares -- the above lines could be used in the future, but would require rebuilding more often than necessary
+ufw allow out 445/tcp
+# For NetBIOS -- we probably won't need this, but just in case
+# ufw allow out 139/tcp
+
+# For DHCP -- this will allow the machine to be assigned an address, as it's unlikely they'll be assigned statically
+ufw allow out 67/udp
+ufw allow out 68/udp
+
+#For DNS -- mostly for connection to FQDN'd servers on the network. Could also potentially help with updates in the future (over apt or maybe git, were we to open 80 and 443)
+ufw allow out 53/udp
+ufw allow out 53/tcp
+
+# Keep any additions above this line
+ufw enable 
