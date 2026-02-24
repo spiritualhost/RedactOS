@@ -6,4 +6,13 @@ build/image/.build
 build/image/auto
 build/image/cache
 build/image/local
+build/image/chroot
+build/image/binary
+build/image/chroot.files
+build/image/chroot.installed_tmp_pkgs
+build/image/chroot.packages.install
+build/image/chroot.packages.live
+
+
 autostart
+
