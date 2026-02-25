@@ -4,5 +4,5 @@ Description=RedactOS Boot Splash (v0.1)
 ModuleName=script
 
 [script]
-ImageDir=/usr/share/plymouth/themes/redactos
-ScriptFile=/usr/share/plymouth/themes/redactos/redactos.script
+ImageDir=/usr/share/plymouth/themes//redactos
+ScriptFile=/usr/share/plymouth/themes//redactos/redactos.script
