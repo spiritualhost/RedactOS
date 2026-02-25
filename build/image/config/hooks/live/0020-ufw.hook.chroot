@@ -20,5 +20,10 @@ ufw allow out 68/udp
 ufw allow out 53/udp
 ufw allow out 53/tcp
 
+#For HTTP/HTTPS -- this will allow the machine to connect to the outside world for updates and such, but not allow any incoming connections from the outside world
+#Suspect that the livebuild was breaking because these weren't open, but this could be incorrect
+ufw allow out 80/tcp
+ufw allow out 443/tcp
+
 # Keep any additions above this line
 ufw enable 

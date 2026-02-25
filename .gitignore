@@ -1,3 +1,5 @@
+.vscode/
+
 development/
 target/
 
@@ -12,7 +14,9 @@ build/image/chroot.files
 build/image/chroot.installed_tmp_pkgs
 build/image/chroot.packages.install
 build/image/chroot.packages.live
-
-
-autostart
+build/image/binary.modified_timestamps
+build/image/live-image-amd64.contents
+build/image/live-image-amd64.files
+build/image/live-image-amd64.packages
+*.iso
 
