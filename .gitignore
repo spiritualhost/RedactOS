@@ -18,5 +18,6 @@ build/image/binary.modified_timestamps
 build/image/live-image-amd64.contents
 build/image/live-image-amd64.files
 build/image/live-image-amd64.packages
+build/image/.lock
 *.iso
 
