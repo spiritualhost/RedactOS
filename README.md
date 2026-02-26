@@ -111,7 +111,15 @@ code blocks for commands
 
 General resources on the Debian Live Build process can be found in the [manual](https://live-team.pages.debian.net/live-manual/)
 
+## Known Issues and Planned Features
 
+* Hardening of UFW hook
+* Auto login made smoother
+* Inactivity timer (xautolock)
+* QOL features (e.g., refresh button in dolphin shares)
+* Disable unnecessary boot services
+* Sudo access hardening
+* Handle unreachable at boot SMB shares (i.e., should a message be shown or possibly immediate silent crash?)
 
 ## Authors
 
