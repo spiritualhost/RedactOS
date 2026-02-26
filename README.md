@@ -79,6 +79,18 @@ openbox
 xorg
 lightdm
 xterm
+kolourpaint
+smbclient
+cifs-utils
+dolphin
+feh
+qt6-image-formats-plugins
+qt5-image-formats-plugins
+plymouth
+plymouth-themes
+plymouth-x11
+plymouth-label
+ufw
 ```
 
 5) Build the Image and Clean Up After Yourself
