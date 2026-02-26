@@ -1,6 +1,6 @@
 # RedactOS Launcher
 
-Simple application written in Rust to launch a stateless VM image for redacting credit card images
+Simple stateless VM image for redacting credit card images
 
 <img src="branding/bonsai_splash.png" alt="v0.1 splash" width="100%" style="display: block; margin: auto;" />
 
@@ -12,7 +12,7 @@ Virtualizing an environment for redaction seems like the golden ticket, with Lin
 
 By running entirely in memory, the system is able to prevent users from inadvertently saving images to their local storage. Firewall settings can be granularly managed with [ufw](https://wiki.debian.org/Uncomplicated%20Firewall%20%28ufw%29) and the build hook located [in the config/hooks directory](build/image/config/hooks/live/0020-ufw.hook.chroot). The VM doesn't share a clipboard with its host and utilizes the barebones [Openbox window manager](https://wiki.debian.org/Openbox) to ensure that OOB activities don't occur.
 
-The image, which can be run on bare-metal (e.g., VMware ESXi) and hosted hypervisors (e.g., VMware Workstation), is run locally in this project. The reasons for this are (a) many redacting nodes seeking two SMB shares, several  and (b) ease of extra security not keeping redacting VM open over 3389/TCP. It will also ease cross-platform use, with the Rust launcher compiling easily on Macs and PCs. This may be unnecessary in certain configurations.
+The image, which can be run on bare-metal (e.g., VMware ESXi) and hosted hypervisors (e.g., VMware Workstation), is able to be run from any modern hypervisor. It is recommeneded to use a local hypervisor (VirtualBox works well here) because RDP won't need to be implemented, increasing attack surface.
 
 **For the autostart script located at build/image/config/includes.chroot/etc/skel/.config/openbox/autostart, the actual hostname being used has been replaced with asterisks for security reasons. Change those share names to your Samba shares to get dolphin to open them at startup.**
 
@@ -94,20 +94,11 @@ NB - If you already built once and need to again, use the same directory. Do the
 
 When this process is complete, all that's left to do is copy the ISO image located in the ~/mybuild directory out of the VM and test it. This can be done in the same previously selected hypervisor. If the RedactOS splash shown above shows, the smb shares mount, and KolourPaint opens, the build was successful. For troubleshooting of any specific errors in the live-build process, see either the Live Build manual or the [Help section below](#help).
 
-### Installing -- in progress
+### Executing program
 
-* How/where to download your program
-* Any modifications needed to be made to files/folders
+Launch the image in the hypervisor of choice. If given the option to select unattended install, don't -- there is not an installation happening here in the traditional sense. VirtualBox is recommended in most cases, both for MacOS and Windows (Linux as well, if you choose to use it). UTM is also available on the Mac.
 
-### Executing program -- in progress
-
-* How to run the program
-* Step-by-step bullets
-```
-code blocks for commands
-```
-
-## Help -- in progress
+## Help
 
 General resources on the Debian Live Build process can be found in the [manual](https://live-team.pages.debian.net/live-manual/)
 
