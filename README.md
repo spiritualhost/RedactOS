@@ -104,10 +104,12 @@ The SMB paths are located at the bottom of the file.
 
 ```bash
 sudo lb build
+
+#Grab the iso before cleaning or it will be removed!
 sudo lb clean
 ```
 
-This may take a while. When this finishes, there will be a file called live-image-amd64.hybrid.iso in ~/mylive.
+This may take a while. When this finishes, there will be a file called live-image-amd64.hybrid.iso in the RedactOS folder created above.
 
 NB - If you already built once and need to again, use the same directory. Do the lb config command, then the sudo lb clean, then the sudo lb build. That'll ensure any updates to config/ are applied to the live build.
 
