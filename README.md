@@ -40,14 +40,15 @@ Live building an organization's ISO can be a lengthy process if multiple customi
 1) Install live-build within the VM
 
 ```bash
-sudo apt update
+sudo apt update && sudo apt upgrade -y
 sudo apt install live-build
 ```
 
-2) Create a Working Directory
+2) Clone the Repo
 
 ```bash
-mkdir ~/mylive
+git clone https://github.com/spiritualhost/RedactOS.git
+cd RedactOS
 ```
 
 3) Configure the image
@@ -63,8 +64,6 @@ lb config \
 ```
 
 The live-build is being told that we should target 64-bit, use Debian 13 (Bookworm), skip the installer (we want a pure live system).
-
-System compression will default to xz. Different schemes should be able to be specified with --compression.
 
 4) Choose Packages
 
@@ -92,6 +91,14 @@ plymouth-x11
 plymouth-label
 ufw
 ```
+
+5) Change the two SMB paths
+
+```bash
+nano build/image/config/includes.chroot/etc/skel/.config/openbox/autostart
+```
+
+The SMB paths are located at the bottom of the file.
 
 5) Build the Image and Clean Up After Yourself
 
