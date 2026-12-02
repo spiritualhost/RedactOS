@@ -1,0 +1,51 @@
+name: live-image-test
+
+on:
+    push:
+        branches: ["main"]
+    pull_request:
+        branches: ["main"]
+
+jobs:
+    build-and-test:
+        runs-on: ubuntu-latest
+        steps:
+        - uses: actions/checkout@v4
+        - name: Build config
+          run: |
+            echo "Updating environment..."
+            sudo apt-get update
+            sudo apt-get install -y live-build
+            
+            echo "Setting up live build config"
+            lb config \
+                --architecture amd64 \
+                --distribution bookworm \
+                --debian-installer none \
+                --archive-areas "main contrib non-free non-free-firmware" \
+                --bootappend-live "boot=live components splash quiet" \
+                --chroot-squashfs-compression-type lz4
+        - name: Add packages to file
+          run: |
+            cat << 'EOF' > config/package-lists/my.list.chroot
+            openbox
+            xorg
+            lightdm
+            xterm
+            kolourpaint
+            smbclient
+            cifs-utils
+            dolphin
+            feh
+            qt6-image-formats-plugins
+            qt5-image-formats-plugins
+            plymouth
+            plymouth-themes
+            plymouth-x11
+            plymouth-label
+            ufw
+            EOF
+        #Need to add a step here to add the SMB paths somehow
+        - name: Build the iso image
+          run: |
+            sudo lb build
