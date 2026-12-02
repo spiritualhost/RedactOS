@@ -12,7 +12,7 @@ Virtualizing an environment for redaction seems like the golden ticket, with Lin
 
 By running entirely in memory, the system is able to prevent users from inadvertently saving images to their local storage. Firewall settings can be granularly managed with [ufw](https://wiki.debian.org/Uncomplicated%20Firewall%20%28ufw%29) and the build hook located [in the config/hooks directory](build/image/config/hooks/live/0020-ufw.hook.chroot). The VM doesn't share a clipboard with its host and utilizes the barebones [Openbox window manager](https://wiki.debian.org/Openbox) to ensure that OOB activities don't occur.
 
-The image, which can be run on bare-metal (e.g., VMware ESXi) and hosted hypervisors (e.g., VMware Workstation), is able to be run from any modern hypervisor. It is recommeneded to use a local hypervisor (VirtualBox works well here) because RDP won't need to be implemented, increasing attack surface.
+The image, which can be run on bare-metal (e.g., VMware ESXi) and hosted hypervisors (e.g., VMware Workstation), is able to be run from any modern hypervisor. It is recommended to use a local hypervisor (VirtualBox works well here) because RDP won't need to be implemented, increasing attack surface.
 
 **For the autostart script located at build/image/config/includes.chroot/etc/skel/.config/openbox/autostart, the actual hostname being used has been replaced with asterisks for security reasons. Change those share names to your Samba shares to get dolphin to open them at startup.**
 
