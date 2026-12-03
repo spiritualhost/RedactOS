@@ -1,4 +1,4 @@
-# RedactOS Launcher
+# RedactOS Live Build ISO
 
 Simple stateless VM image for redacting credit card images
 
