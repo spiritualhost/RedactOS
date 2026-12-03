@@ -27,6 +27,10 @@ jobs:
                 debian-archive-keyring \
                 ca-certificates \
                 sudo
+        
+        - name: Set up fstab
+          run: |
+            touch /etc/fstab
 
         - name: Build config
           run: |
