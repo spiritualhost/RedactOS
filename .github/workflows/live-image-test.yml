@@ -9,6 +9,9 @@ on:
 jobs:
     build-and-test:
         runs-on: ubuntu-latest
+        container:
+            image: debian:trixie
+            options: --privileged
         steps:
         - uses: actions/checkout@v4
         - name: Build config
@@ -46,6 +49,6 @@ jobs:
             ufw
             EOF
         #Need to add a step here to add the SMB paths somehow
-        - name: Build the iso image
+        - name: Build the ISO image
           run: |
             sudo lb build
