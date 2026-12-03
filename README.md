@@ -91,6 +91,7 @@ plymouth-themes
 plymouth-x11
 plymouth-label
 ufw
+libkf5config-bin
 ```
 
 5) Change the two SMB paths

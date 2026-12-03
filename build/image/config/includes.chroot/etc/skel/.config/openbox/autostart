@@ -1,5 +1,11 @@
+#Log everything for debugging
+exec >>/tmp/autostart.log 2>&1
+set -x
+
 #Start a d-bus session and export the environment variables needed to the current shell
-eval $(dbus-launch --sh-syntax) &
+if [ -z "$DBUS_SESSION_BUS_ADDRESS" ]; then
+    eval "$(dbus-launch --sh-syntax --exit-with-session)"
+fi
 
 #Change the background from a black void
 feh --bg-scale /usr/share/backgrounds/v1_background.jpg &
@@ -8,8 +14,7 @@ feh --bg-scale /usr/share/backgrounds/v1_background.jpg &
 kwriteconfig5 --file ~/.config/dolphinrc --group PreviewSettings --key MaximumRemoteSize 1073741824
 
 #Mount SMB shares
-sleep 2
+sleep 5
 dolphin smb://*********/share_a &
 dolphin smb://*********/share_b &
 kolourpaint &
-

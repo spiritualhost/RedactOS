@@ -63,6 +63,7 @@ jobs:
             plymouth-x11
             plymouth-label
             ufw
+            libkf5config-bin
             EOF
 
         #Need to add a step here to add the SMB paths somehow
