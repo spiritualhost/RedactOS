@@ -48,7 +48,7 @@ sudo apt install live-build
 
 ```bash
 git clone https://github.com/spiritualhost/RedactOS.git
-cd RedactOS
+cd RedactOS/build/image
 ```
 
 3) Configure the image
