@@ -9,7 +9,7 @@ on:
 jobs:
     build-and-test:
         runs-on: ubuntu-latest
-        
+
         container:
             image: debian:trixie
             options: --privileged
@@ -37,7 +37,8 @@ jobs:
                 --debian-installer none \
                 --archive-areas "main contrib non-free non-free-firmware" \
                 --bootappend-live "boot=live components splash quiet" \
-                --chroot-squashfs-compression-type lz4
+                --chroot-squashfs-compression-type lz4 \
+                --image-name "redactos"
 
         - name: Add packages to file
           run: |
@@ -67,3 +68,7 @@ jobs:
             sudo lb build
         
         #Possibly add a part to test the mount and boot of the iso?
+        - name: Test ISO boot
+          run: |
+            sudo mount -o loop redactos-amd64.hybrid.iso
+            

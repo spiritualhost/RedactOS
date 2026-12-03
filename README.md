@@ -60,7 +60,8 @@ lb config \
   --debian-installer none \
   --archive-areas "main contrib non-free non-free-firmware" \
   --bootappend-live "boot=live components splash quiet" \
-  --chroot-squashfs-compression-type lz4
+  --chroot-squashfs-compression-type lz4 \
+  --image-name "redactos"
 ```
 
 The live-build is being told that we should target 64-bit, use Debian 13 (Bookworm), skip the installer (we want a pure live system).
