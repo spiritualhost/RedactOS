@@ -80,7 +80,6 @@ xorg
 lightdm
 xterm
 kolourpaint
-smbclient
 cifs-utils
 dolphin
 feh
@@ -92,6 +91,9 @@ plymouth-x11
 plymouth-label
 ufw
 libkf5config-bin
+kio-extras
+smbclient
+dbus-x11
 ```
 
 5) Change the two SMB paths

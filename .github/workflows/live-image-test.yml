@@ -52,7 +52,6 @@ jobs:
             lightdm
             xterm
             kolourpaint
-            smbclient
             cifs-utils
             dolphin
             feh
@@ -64,6 +63,9 @@ jobs:
             plymouth-label
             ufw
             libkf5config-bin
+            kio-extras
+            smbclient
+            dbus-x11
             EOF
 
         #Need to add a step here to add the SMB paths somehow
