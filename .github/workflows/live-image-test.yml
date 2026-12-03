@@ -75,5 +75,5 @@ jobs:
         #Possibly add a part to test the mount and boot of the iso?
         - name: Test ISO boot
           run: |
-            sudo mount -o loop redactos-amd64.hybrid.iso
+            sudo mount -o loop redactos-amd64.hybrid.iso /mnt
             
